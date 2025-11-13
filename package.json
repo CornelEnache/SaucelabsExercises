@@ -1,0 +1,26 @@
+{
+  "devDependencies": {
+    "@types/node": "^24.9.2",
+    "cypress": "^15.5.0",
+    "cypress-image-diff-js": "^2.5.0",
+    "cypress-visual-regression": "^5.3.0",
+    "mochawesome": "^7.1.4",
+    "mochawesome-merge": "^4.4.1",
+    "mochawesome-report-generator": "^6.3.2",
+    "typescript": "^5.9.3"
+  },
+  "scripts": {
+    "cypress:open": "cypress open",
+    "cypress:run": "cypress run",
+    "cypress:run:chrome": "cypress run --browser chrome",
+    "cypress:run:firefox": "cypress run --browser firefox",
+    "cypress:run:edge": "cypress run --browser edge",
+    "clean:reports": "rm -rf cypress/reports && mkdir -p cypress/reports/mochawesome-report",
+    "report:merge": "mochawesome-merge cypress/reports/mochawesome-report/*.json > cypress/reports/mochawesome.json",
+    "report:generate": "marge cypress/reports/mochawesome.json -f report -o cypress/reports/mochawesome-report",
+    "report:open": "open cypress/reports/mochawesome-report/report.html",
+    "test:regression": "npm run clean:reports && npm run cypress:run; npm run report:merge && npm run report:generate",
+    "test:regression:chrome": "npm run clean:reports && npm run cypress:run:chrome; npm run report:merge && npm run report:generate",
+    "test:chrome:report": "npm run test:regression:chrome; npm run report:open"
+  }
+}

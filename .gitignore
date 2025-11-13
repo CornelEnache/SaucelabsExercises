@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+*.log
+
+# Cypress generated files
+cypress/reports/
+cypress/videos/
+cypress/screenshots/
+
+# Visual regression testing
+cypress-image-diff-screenshots/comparison/
+cypress-image-diff-screenshots/diff/
+cypress-image-diff-html-report/
+
+# Environment variables
+.env
+
+# macOS
+.DS_Store
+._*
+
+# IDE
+.vscode/
